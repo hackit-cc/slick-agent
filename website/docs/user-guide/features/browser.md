@@ -486,6 +486,23 @@ Then launch the Slick CLI and run `/browser connect`.
 
 When connected via CDP, all browser tools (`browser_navigate`, `browser_click`, etc.) operate on your live browser instance instead of spinning up a cloud session.
 
+### Attach to a hosted test browser over CDP
+
+Use a running Chromium browser you control. Copy its complete browser-level
+`wss://` endpoint, including the path and any query parameters. The
+[Cloudbrowser CDP connection guide](https://cloudbrowser.tv/docs/connections)
+shows how to issue that endpoint for a hosted Chrome.
+
+Set `BROWSER_CDP_URL` in the Slick process environment before starting Slick.
+This setting takes precedence over `browser.cdp_url` in `config.yaml`. Treat
+the whole URL as a credential and keep it out of saved config, chat transcripts,
+and shared logs.
+
+Open a harmless test page in the hosted browser first. Ask Slick to take a
+browser snapshot and verify it can see the page heading. Slick attaches to the
+existing browser, whose lifecycle stays with the hosting service. Stop or pause
+it through the provider when the test is finished.
+
 ### WSL2 + Windows Chrome: prefer MCP over `/browser connect`
 
 If Slick runs inside WSL2 but the Chrome window you want to control runs on the Windows host, `/browser connect` is often not the best path.
